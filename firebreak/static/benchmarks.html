@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Firebreak benchmark: 18 of 20 historical Python bugs repaired, approved by Claude and independently verified in Docker.">
+  <title>Firebreak · Benchmarks</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ea580c' d='M12.7 1.8c.4 2.7 1.8 4.3 3.4 6 1.8 1.9 3.6 3.9 3.6 7.3a7.7 7.7 0 0 1-15.4 0c0-2.8 1.3-4.9 3-6.4.2 1.8 1 3.1 2.4 3.9-.4-4.4.8-8.2 3-10.8z'/%3E%3Cpath fill='%23fff' d='M12.3 12.4c1.7 1.5 3.2 3 3.2 5.2a3.4 3.4 0 0 1-6.8 0c0-1.6.8-2.8 1.9-3.7.1.8.5 1.5 1.1 1.8-.2-1.2 0-2.4.6-3.3z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/benchmarks.css">
+  <script src="/benchmarks.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <path fill="#ea580c" d="M12.7 1.8c.4 2.7 1.8 4.3 3.4 6 1.8 1.9 3.6 3.9 3.6 7.3a7.7 7.7 0 0 1-15.4 0c0-2.8 1.3-4.9 3-6.4.2 1.8 1 3.1 2.4 3.9-.4-4.4.8-8.2 3-10.8z"/>
+      <path fill="#fff" d="M12.3 12.4c1.7 1.5 3.2 3 3.2 5.2a3.4 3.4 0 0 1-6.8 0c0-1.6.8-2.8 1.9-3.7.1.8.5 1.5 1.1 1.8-.2-1.2 0-2.4.6-3.3z"/>
+    </symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 3.6a5 5 0 0 1 5.9 5.9l-2.6-2.6-2.7.6-.6 2.7 2.6 2.6a5 5 0 0 1-5.6-6.3z"/><path d="M11.6 10.3 4.4 17.5a1.8 1.8 0 0 0 2.6 2.6l7.2-7.2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke-width="2.6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16.5v-5M12 16.5V5.5M17 16.5v-8"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5.2v13.6a.6.6 0 0 0 .9.5l10.6-6.8a.6.6 0 0 0 0-1L8.4 4.7a.6.6 0 0 0-.9.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v4.8M12 16.2v.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.4 12.3 2.5 2.5 4.8-5.2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.2h-4.2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z"/><path d="M13.5 3.5v5h5"/></symbol>
+    <symbol id="i-unfold" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></symbol>
+    <symbol id="i-fold" viewBox="0 0 24 24"><path d="m8 5 4 4 4-4M8 19l4-4 4 4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3.5 5.5 13.5h6l-1 7 7.5-10h-6z"/></symbol>
+  </svg>
+
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="brand" href="/" aria-label="Firebreak home">
+        <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg>
+        <span class="wordmark">Firebreak</span>
+      </a>
+      <nav class="appnav" aria-label="Primary">
+        <a href="/"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span>Repair</span></a>
+        <a href="/index.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-list"/></svg><span>Findings</span></a>
+        <a href="/benchmarks.html" aria-current="page"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>Benchmarks</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="pagehead">
+      <div>
+        <h1>Benchmarks</h1>
+        <p class="pagehead-sub">Historical Python functional repair · run of 19 Dec 2026</p>
+      </div>
+      <a class="btn btn-secondary btn-sm" href="/benchmark.json" download="firebreak-benchmark.json"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>benchmark.json</a>
+    </div>
+
+    <section class="panel overview" aria-labelledby="hero-title">
+      <h2 id="hero-title" class="overview-title"><span class="hl" id="hero-score">18 of 20</span> historical bugs repaired and independently verified</h2>
+      <p class="lede">Firebreak proposed a fix for each documented bug from a fresh copy of the pre-fix source. A case counts only when Claude approved the patch and a separate Docker run of the exported patch passed every targeted test. Failures stay in the score, timing and token totals.</p>
+
+      <dl class="kpis" id="kpis" aria-label="Headline numbers">
+        <div class="kpi kpi-lead"><dt>Verified</dt><dd><span data-k="verified">18</span><span class="of">/<span data-k="cases">20</span></span></dd></div>
+        <div class="kpi"><dt>First pass</dt><dd data-k="first_pass">16</dd></div>
+        <div class="kpi"><dt>After repair</dt><dd data-k="after_repair">2</dd></div>
+        <div class="kpi"><dt>Truncated</dt><dd data-k="truncated">2</dd></div>
+        <div class="kpi"><dt>Targeted tests</dt><dd data-k="tests">86</dd></div>
+        <div class="kpi"><dt>Fireworks tokens</dt><dd data-k="tokens">229,408</dd></div>
+        <div class="kpi"><dt>Cost</dt><dd class="unknown">Unknown</dd></div>
+      </dl>
+
+      <div class="strip-wrap">
+        <div class="strip" id="strip" role="list" aria-label="All 20 cases by outcome"></div>
+        <ul class="legend" aria-label="Outcome legend">
+          <li><span class="sw sw-first_pass" aria-hidden="true"></span>First pass</li>
+          <li><span class="sw sw-after_repair" aria-hidden="true"></span>After repair</li>
+          <li><span class="sw sw-truncated" aria-hidden="true"></span>Truncated proposal (failed)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel section" aria-labelledby="chart-title">
+      <div class="section-head">
+        <div>
+          <h2 id="chart-title">Per-case effort</h2>
+          <p class="sub" id="chart-sub">Fireworks tokens per case, failed attempts included.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Chart metric">
+          <button type="button" data-metric="tokens" aria-pressed="true">Tokens</button>
+          <button type="button" data-metric="seconds" aria-pressed="false">Seconds</button>
+          <button type="button" data-metric="tests" aria-pressed="false">Tests</button>
+        </div>
+      </div>
+      <ol class="chart" id="chart" aria-describedby="chart-sub"></ol>
+      <p class="note" id="chart-note"></p>
+    </section>
+
+    <section class="panel section" aria-labelledby="cases-title">
+      <div class="section-head">
+        <div>
+          <h2 id="cases-title">Cases</h2>
+          <p class="sub">Select a row for tests, review verdicts and upstream links.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="chips" role="group" aria-label="Filter by outcome" id="filters">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="n" data-count="all"></span></button>
+          <button type="button" class="chip" data-filter="verified" aria-pressed="false">Verified <span class="n" data-count="verified"></span></button>
+          <button type="button" class="chip" data-filter="first_pass" aria-pressed="false">First pass <span class="n" data-count="first_pass"></span></button>
+          <button type="button" class="chip" data-filter="after_repair" aria-pressed="false">After repair <span class="n" data-count="after_repair"></span></button>
+          <button type="button" class="chip" data-filter="truncated" aria-pressed="false">Truncated <span class="n" data-count="truncated"></span></button>
+        </div>
+        <label class="search">
+          <span class="visually-hidden">Search cases</span>
+          <input type="search" id="q" placeholder="Search repo, module, title" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table class="cases" id="cases">
+          <caption class="visually-hidden">Benchmark cases. Column headers sort the table.</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-sort="title" aria-sort="none"><button type="button">Case</button></th>
+              <th scope="col" data-sort="outcome" aria-sort="none"><button type="button">Outcome</button></th>
+              <th scope="col" class="num" data-sort="attempts" aria-sort="none"><button type="button">Attempts</button></th>
+              <th scope="col" class="num" data-sort="tests" aria-sort="none"><button type="button">Tests</button></th>
+              <th scope="col" class="num" data-sort="tokens" aria-sort="none"><button type="button">Tokens</button></th>
+              <th scope="col" class="num" data-sort="seconds" aria-sort="none"><button type="button">Seconds</button></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden>No cases match.</p>
+      <p class="status" id="status" role="status">Loading benchmark data…</p>
+    </section>
+
+    <section class="panel section method" aria-labelledby="method-title">
+      <h2 id="method-title">Method and limits</h2>
+      <dl class="facts" id="facts">
+        <div><dt>Scope</dt><dd>Twenty functional bugs with public upstream fixes, from 14 Python repositories. Each case starts from the commit before the fix. Not a security or CVE benchmark.</dd></div>
+        <div><dt>Tests</dt><dd>A small targeted unittest file per case. Before any paid call, the pre-fix source failed it and the upstream fix passed it. Controls guard existing behaviour.</dd></div>
+        <div><dt>Approval</dt><dd>Claude reviewed every proposal and could ask for a repair. Up to two repairs per case, no paid reruns.</dd></div>
+        <div><dt>Verification</dt><dd>The exported patch was applied to a clean copy and the tests rerun in a fresh <code id="docker-image">python:3.12-slim</code> container.</dd></div>
+        <div><dt>Timing</dt><dd id="timing-basis">Seconds are summed CLI times per case, including failures. Groups ran concurrently.</dd></div>
+        <div><dt>Cost</dt><dd>Unknown. Token counts are recorded; the invoice cost was not.</dd></div>
+        <div><dt>Retests</dt><dd>The two truncated cases were later retried separately. Those retests are excluded: the score is the original run.</dd></div>
+        <div><dt>Data</dt><dd><a href="/benchmark.json">benchmark.json</a>, sanitized from the original run's results file. Commit links go to public upstream repositories.</dd></div>
+        <div><dt>Upstream match</dt><dd><span data-k="upstream_exact">3</span> patches are byte-identical to the upstream fix. The rest differ in bytes and passed the same tests and review.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+</body>
+</html>

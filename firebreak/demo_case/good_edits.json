@@ -1,0 +1,7 @@
+[
+  {
+    "path": "app.py",
+    "old": "        total += item[\"unit_price\"]\n",
+    "new": "        total += item[\"unit_price\"] * item[\"quantity\"]\n"
+  }
+]

@@ -1,0 +1,1063 @@
+{
+ "schema": 1,
+ "name": "Firebreak historical Python functional repair benchmark",
+ "run_date": "2026-12-19",
+ "source": "runs/benchmark-20/results.json (original run; later retests excluded from the score)",
+ "scope": {
+  "language": "Python",
+  "kind": "Historical functional bugs with known upstream fixes",
+  "tests": "Targeted unittest files written per case; each baseline fails and the upstream fix passes before any paid call",
+  "success_rule": "Counted only after Claude approval and a fresh, network-disabled Docker rerun of the exported patch",
+  "docker_image": "python:3.12-slim",
+  "repair_limit": "Up to two repairs per case; no paid reruns",
+  "configured_model": "Fireworks auto router"
+ },
+ "totals": {
+  "cases": 20,
+  "verified": 18,
+  "first_pass": 16,
+  "after_repair": 2,
+  "truncated": 2,
+  "repos": 14,
+  "fw_calls": 22,
+  "reviews": 20,
+  "tokens": 229408,
+  "failed_tokens": 46716,
+  "tests": 86,
+  "seconds": 245.399,
+  "seconds_basis": "Sum of case CLI times, including failures. Groups ran concurrently.",
+  "median_seconds": 9.842,
+  "upstream_exact": 3,
+  "cost_usd": null
+ },
+ "cases": [
+  {
+   "id": "cpython_pprint_bpo45557",
+   "group": "A",
+   "repo": "python/cpython",
+   "title": "pprint.pprint ignores underscore_numbers parameter",
+   "commit_url": "https://github.com/python/cpython/commit/087f089e5e04d5b132ffbff0576667d591f13219",
+   "fix_sha": "087f089e5e04d5b132ffbff0576667d591f13219",
+   "parent_sha": "3754f55b36206091eda057202666f7905ab3d0e3",
+   "issue_ref": "bpo-45557 / GH-29129",
+   "upstream_path": "Lib/pprint.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "tokens": 6254,
+   "seconds": 4.864,
+   "tests": 5,
+   "patch_exported": true,
+   "upstream_exact": true,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_pformat_underscore_numbers_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_pprint_basic_dict_sorting_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_pprint_underscore_numbers_default_false_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_pprint_underscore_numbers_nested_structure",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_pprint_underscore_numbers_true",
+     "baseline": "fail",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 2
+  },
+  {
+   "id": "cpython_configparser_gh156353",
+   "group": "A",
+   "repo": "python/cpython",
+   "title": "ConfigParser fails to split option names on space when space is a configured delimiter",
+   "commit_url": "https://github.com/python/cpython/commit/9ac916cd42abcb05af6005d16a6861c6d2c74cbc",
+   "fix_sha": "9ac916cd42abcb05af6005d16a6861c6d2c74cbc",
+   "parent_sha": "e11441508a4474205fa168d63b3da0be86e5b6eb",
+   "issue_ref": "gh-156353 / GH-156560",
+   "upstream_path": "Lib/configparser.py",
+   "status": "proposal_failed",
+   "verified": false,
+   "outcome": "truncated",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 0,
+   "review_verdicts": [],
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "tokens": 28562,
+   "seconds": 11.826,
+   "tests": 5,
+   "patch_exported": false,
+   "upstream_exact": false,
+   "error": "proposal failed: model output was truncated (token limit reached)",
+   "tests_detail": [
+    {
+     "name": "test_default_delimiters_multiword_option_control",
+     "baseline": "pass",
+     "patched": null
+    },
+    {
+     "name": "test_interpolation_control",
+     "baseline": "pass",
+     "patched": null
+    },
+    {
+     "name": "test_space_delimiter_allow_no_value",
+     "baseline": "fail",
+     "patched": null
+    },
+    {
+     "name": "test_space_delimiter_splits_before_equals",
+     "baseline": "fail",
+     "patched": null
+    },
+    {
+     "name": "test_space_only_delimiter",
+     "baseline": "fail",
+     "patched": null
+    }
+   ],
+   "baseline_failing": 3
+  },
+  {
+   "id": "cpython_colorsys_gh106498",
+   "group": "A",
+   "repo": "python/cpython",
+   "title": "colorsys.rgb_to_hls raises ZeroDivisionError for near-white RGB inputs",
+   "commit_url": "https://github.com/python/cpython/commit/c594e25cd76b9d2be04eaebc13df2becbdda7aed",
+   "fix_sha": "c594e25cd76b9d2be04eaebc13df2becbdda7aed",
+   "parent_sha": "6968f9e4d3593610b60c1140f04de275ff40cd41",
+   "issue_ref": "gh-106498 / GH-106632",
+   "upstream_path": "Lib/colorsys.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "after_repair",
+   "attempts": 2,
+   "fw_calls": 2,
+   "reviews": 2,
+   "review_verdicts": [
+    "repair",
+    "approve"
+   ],
+   "model": "glm-5p3",
+   "tokens": 6677,
+   "seconds": 27.874,
+   "tests": 4,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_hls_roundtrip_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_near_white_cyan_no_zero_division",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_near_white_red_no_zero_division",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_standard_colors_control",
+     "baseline": "pass",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 2
+  },
+  {
+   "id": "cpython_fnmatch_gh89973",
+   "group": "A",
+   "repo": "python/cpython",
+   "title": "fnmatch fails with re.error on patterns containing empty or reversed character ranges",
+   "commit_url": "https://github.com/python/cpython/commit/0902c3d8edf7ef67972dd95f6a21670f5d1a4251",
+   "fix_sha": "0902c3d8edf7ef67972dd95f6a21670f5d1a4251",
+   "parent_sha": "6f8367d3489eff07139bc908fdf666fc904ca445",
+   "issue_ref": "gh-89973 / GH-93072",
+   "upstream_path": "Lib/fnmatch.py",
+   "status": "proposal_failed",
+   "verified": false,
+   "outcome": "truncated",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 0,
+   "review_verdicts": [],
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "tokens": 18154,
+   "seconds": 14.274,
+   "tests": 4,
+   "patch_exported": false,
+   "upstream_exact": false,
+   "error": "proposal failed: model output was truncated (token limit reached)",
+   "tests_detail": [
+    {
+     "name": "test_mixed_valid_and_reversed_ranges",
+     "baseline": "fail",
+     "patched": null
+    },
+    {
+     "name": "test_negated_reversed_range_matches_any_single_char",
+     "baseline": "fail",
+     "patched": null
+    },
+    {
+     "name": "test_reversed_range_matches_nothing",
+     "baseline": "fail",
+     "patched": null
+    },
+    {
+     "name": "test_valid_ranges_and_literal_hyphens_control",
+     "baseline": "pass",
+     "patched": null
+    }
+   ],
+   "baseline_failing": 3
+  },
+  {
+   "id": "cpython_sched_bpo19270",
+   "group": "A",
+   "repo": "python/cpython",
+   "title": "sched.scheduler.cancel cancels the wrong event when events share time and priority",
+   "commit_url": "https://github.com/python/cpython/commit/5368c2b6e23660cbce7e38dc68f859c66ac349ee",
+   "fix_sha": "5368c2b6e23660cbce7e38dc68f859c66ac349ee",
+   "parent_sha": "155938907c2b3df71608ddeaa0a43d2ec1f2c699",
+   "issue_ref": "bpo-19270 / GH-22729",
+   "upstream_path": "Lib/sched.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "tokens": 8904,
+   "seconds": 14.733,
+   "tests": 4,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_cancel_last_event_same_time_and_priority",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_cancel_middle_event_same_time_and_priority",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_cancel_missing_raises_value_error_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_fifo_order_and_priority_control",
+     "baseline": "pass",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 2
+  },
+  {
+   "id": "cpython_fileinput_gh93157",
+   "group": "A",
+   "repo": "python/cpython",
+   "title": "fileinput.FileInput ignores the errors parameter in inplace mode",
+   "commit_url": "https://github.com/python/cpython/commit/5c7f3bcdafedd60a385e8ca5403bc6b0b7a862b3",
+   "fix_sha": "5c7f3bcdafedd60a385e8ca5403bc6b0b7a862b3",
+   "parent_sha": "a2fbc511985f77c16c0f4a6fc6d3da9ab81a86b7",
+   "issue_ref": "gh-93157 / GH-95128",
+   "upstream_path": "Lib/fileinput.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "tokens": 4915,
+   "seconds": 6.435,
+   "tests": 4,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_inplace_ascii_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_inplace_encoding_errors_ignore",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_inplace_encoding_errors_replace",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_non_inplace_encoding_errors_control",
+     "baseline": "pass",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 2
+  },
+  {
+   "id": "cpython_cmd_gh67248",
+   "group": "A",
+   "repo": "python/cpython",
+   "title": "cmd.Cmd.do_help does not sort miscellaneous help topics",
+   "commit_url": "https://github.com/python/cpython/commit/465fdc02a3c41cfe209e280c32a77c48e3a966fa",
+   "fix_sha": "465fdc02a3c41cfe209e280c32a77c48e3a966fa",
+   "parent_sha": "9badc86fb76b48fdd7e335eef850c7a508af5266",
+   "issue_ref": "gh-67248 / GH-92254",
+   "upstream_path": "Lib/cmd.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "tokens": 3783,
+   "seconds": 4.326,
+   "tests": 3,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_documented_and_undocumented_commands_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_misc_help_topics_are_sorted",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_specific_topic_help_control",
+     "baseline": "pass",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 1
+  },
+  {
+   "id": "more_itertools_recipes_window_index",
+   "group": "B",
+   "repo": "more-itertools/more-itertools",
+   "title": "Running window functions do not validate maxlen through the index protocol",
+   "commit_url": "https://github.com/more-itertools/more-itertools/commit/1fd388bc237923e92574ae272cd8c71eab4b886c",
+   "fix_sha": "1fd388bc237923e92574ae272cd8c71eab4b886c",
+   "parent_sha": "b656ecc0a64e328549a9858af1c4b609f9922b07",
+   "issue_ref": null,
+   "upstream_path": "more_itertools/recipes.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "glm-5p3",
+   "tokens": 14006,
+   "seconds": 7.571,
+   "tests": 5,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_running_max_rejects_float_maxlen",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_running_mean_rejects_float_maxlen",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_running_min_rejects_float_maxlen",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_running_windows_accept_index_protocol_object",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_running_windows_control_int_and_none",
+     "baseline": "pass",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 4
+  },
+  {
+   "id": "boltons_strutils_bytes2human_rollover",
+   "group": "B",
+   "repo": "mahmoud/boltons",
+   "title": "bytes2human does not roll over to the next unit at exact powers of 1024",
+   "commit_url": "https://github.com/mahmoud/boltons/commit/766b5547392fe8d54c1e000098499dc556bb5cb7",
+   "fix_sha": "766b5547392fe8d54c1e000098499dc556bb5cb7",
+   "parent_sha": "8a2a93d8213e1fa4da30c8167ab1a18caad17a17",
+   "issue_ref": null,
+   "upstream_path": "boltons/strutils.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "tokens": 15572,
+   "seconds": 13.444,
+   "tests": 4,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_below_boundary_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_exact_power_of_1024_rolls_over",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_general_values_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_negative_exact_power_of_1024_rolls_over",
+     "baseline": "fail",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 2
+  },
+  {
+   "id": "humanize_lists_natural_list_iterables",
+   "group": "B",
+   "repo": "python-humanize/humanize",
+   "title": "natural_list fails on general iterables that do not support len or indexing",
+   "commit_url": "https://github.com/python-humanize/humanize/commit/ffdf407fdfe1a5738159b989eb2df190ed780448",
+   "fix_sha": "ffdf407fdfe1a5738159b989eb2df190ed780448",
+   "parent_sha": "bada0f88b4d115b96d94db1fe73b20579e84fc14",
+   "issue_ref": null,
+   "upstream_path": "src/humanize/lists.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "tokens": 1000,
+   "seconds": 5.886,
+   "tests": 4,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_dict_keys_view",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_generator_input",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_iterator_and_non_string_items",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_list_controls",
+     "baseline": "pass",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 3
+  },
+  {
+   "id": "parse_microsecond_precision",
+   "group": "B",
+   "repo": "r1chardj0n3s/parse",
+   "title": "Timestamp parsing loses microsecond precision due to float conversion",
+   "commit_url": "https://github.com/r1chardj0n3s/parse/commit/ba6803d57179a4b026c8ed51d970156653153b62",
+   "fix_sha": "ba6803d57179a4b026c8ed51d970156653153b62",
+   "parent_sha": "738447715c76f8ebc460b33320307faccafbc599",
+   "issue_ref": null,
+   "upstream_path": "parse.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "glm-5p3",
+   "tokens": 9614,
+   "seconds": 7.041,
+   "tests": 5,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_general_parse_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_short_and_long_fractions_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_six_digit_fraction_precision_preserved",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_small_six_digit_fraction_precision_preserved",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_timestamp_without_fraction_control",
+     "baseline": "pass",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 2
+  },
+  {
+   "id": "pyiso8601_is_iso8601_error",
+   "group": "B",
+   "repo": "micktwomey/pyiso8601",
+   "title": "is_iso8601 swallows exceptions on invalid input types instead of raising ParseError",
+   "commit_url": "https://github.com/micktwomey/pyiso8601/commit/fde429d40d82057d2507c657b9a7bbd30e369aa8",
+   "fix_sha": "fde429d40d82057d2507c657b9a7bbd30e369aa8",
+   "parent_sha": "21f536815328987631d374421d928aab2255e3da",
+   "issue_ref": null,
+   "upstream_path": "iso8601/iso8601.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "tokens": 1885,
+   "seconds": 4.79,
+   "tests": 4,
+   "patch_exported": true,
+   "upstream_exact": true,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_integer_raises_parse_error",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_invalid_iso8601_strings_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_none_raises_parse_error",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_valid_iso8601_strings_control",
+     "baseline": "pass",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 2
+  },
+  {
+   "id": "dotenv_parser_inline_comment",
+   "group": "B",
+   "repo": "theskumar/python-dotenv",
+   "title": "Parser does not treat empty unquoted value followed by whitespace and inline comment as empty string",
+   "commit_url": "https://github.com/theskumar/python-dotenv/commit/f5485a61eefa5e686d6d5bdc7aa9ad6b104b1e92",
+   "fix_sha": "f5485a61eefa5e686d6d5bdc7aa9ad6b104b1e92",
+   "parent_sha": "49515afee2d50c33cad9419b3800b3a0dc93fc59",
+   "issue_ref": null,
+   "upstream_path": "src/dotenv/parser.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "glm-5p3",
+   "tokens": 4444,
+   "seconds": 20.547,
+   "tests": 4,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_empty_unquoted_value_with_space_and_inline_comment",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_hash_without_space_after_equals_is_value",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_quoted_and_empty_controls",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_unquoted_value_with_trailing_comment_control",
+     "baseline": "pass",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 1
+  },
+  {
+   "id": "feedparser_rfc822_nospace_comma",
+   "group": "B",
+   "repo": "kurtmckee/feedparser",
+   "title": "RFC 822 date parser fails when there is no space after the weekday comma",
+   "commit_url": "https://github.com/kurtmckee/feedparser/commit/67cc156cb820bf55ebe4a844f4f9ee5375ff0b30",
+   "fix_sha": "67cc156cb820bf55ebe4a844f4f9ee5375ff0b30",
+   "parent_sha": "6cbbcdc6b2db8ad35cf969bfe1bd2d9938b1aa2f",
+   "issue_ref": null,
+   "upstream_path": "feedparser/datetimes/rfc822.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "after_repair",
+   "attempts": 2,
+   "fw_calls": 2,
+   "reviews": 2,
+   "review_verdicts": [
+    "repair",
+    "approve"
+   ],
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "tokens": 6941,
+   "seconds": 23.674,
+   "tests": 5,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_comma_without_space_after_weekday",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_comma_without_space_with_offset",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_malformed_date_returns_none_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_standard_rfc822_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_without_weekday_control",
+     "baseline": "pass",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 2
+  },
+  {
+   "id": "semver_neg_frac_532",
+   "group": "C",
+   "repo": "python-semver/python-semver",
+   "title": "Version accepts negative fractional version parts that truncate to zero",
+   "commit_url": "https://github.com/python-semver/python-semver/commit/0358e494c8ce847b5ca2864fd796ae81a7b499de",
+   "fix_sha": "0358e494c8ce847b5ca2864fd796ae81a7b499de",
+   "parent_sha": "72734e6af3e0b30ce131e5e9147af342d7f9b462",
+   "issue_ref": null,
+   "upstream_path": "src/semver/version.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "tokens": 11563,
+   "seconds": 12.533,
+   "tests": 5,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_negative_decimal_and_fraction_raise",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_negative_float_major_raises",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_negative_float_minor_and_patch_raise",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_negative_integer_and_non_ordering_int_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_non_negative_and_control_cases",
+     "baseline": "pass",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 3
+  },
+  {
+   "id": "tabulate_github_pipe_241",
+   "group": "C",
+   "repo": "astanin/python-tabulate",
+   "title": "github and pipe table formats do not escape literal pipe characters in cells",
+   "commit_url": "https://github.com/astanin/python-tabulate/commit/e6a24aa6e00ca8ce9a1987f28c11ca08c6f19383",
+   "fix_sha": "e6a24aa6e00ca8ce9a1987f28c11ca08c6f19383",
+   "parent_sha": "46c9fe38d36e1f185271884ace2e80415389216c",
+   "issue_ref": null,
+   "upstream_path": "tabulate/__init__.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "tokens": 31480,
+   "seconds": 11.337,
+   "tests": 4,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_github_escapes_pipe_in_headers_and_data",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_github_without_pipes_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_other_formats_do_not_escape_pipe_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_pipe_format_escapes_pipe_in_cells",
+     "baseline": "fail",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 2
+  },
+  {
+   "id": "packaging_wheel_buildtag_1427",
+   "group": "C",
+   "repo": "pypa/packaging",
+   "title": "parse_wheel_filename accepts build tags with trailing newline",
+   "commit_url": "https://github.com/pypa/packaging/commit/0625596e502163179b9a82796aee82c178efc16d",
+   "fix_sha": "0625596e502163179b9a82796aee82c178efc16d",
+   "parent_sha": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+   "issue_ref": null,
+   "upstream_path": "src/packaging/utils.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "tokens": 28764,
+   "seconds": 8.347,
+   "tests": 5,
+   "patch_exported": true,
+   "upstream_exact": true,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_build_tag_with_embedded_newline_rejected",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_build_tag_with_trailing_newline_rejected",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_non_numeric_build_tag_rejected_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_valid_wheel_with_build_tag_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_valid_wheel_without_build_tag_control",
+     "baseline": "pass",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 2
+  },
+  {
+   "id": "markupsafe_proxy_escape_str",
+   "group": "C",
+   "repo": "pallets/markupsafe",
+   "title": "escape() misidentifies proxy objects that spoof __class__ as plain str",
+   "commit_url": "https://github.com/pallets/markupsafe/commit/7add29c77b088299841e1017a7cd2f96133a6659",
+   "fix_sha": "7add29c77b088299841e1017a7cd2f96133a6659",
+   "parent_sha": "b5291646cbabf945069db07c34b08fb1f623134d",
+   "issue_ref": null,
+   "upstream_path": "src/markupsafe/__init__.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "glm-5p3",
+   "tokens": 3998,
+   "seconds": 5.807,
+   "tests": 4,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_markup_and_int_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_plain_str_escaping_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_proxy_spoofing_str_class_converts_via_str",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_proxy_spoofing_str_class_uses_html_protocol",
+     "baseline": "fail",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 2
+  },
+  {
+   "id": "slugify_empty_regex_220",
+   "group": "C",
+   "repo": "un33k/python-slugify",
+   "title": "Modern slugify treats an empty compiled regex_pattern as a custom filter instead of the default",
+   "commit_url": "https://github.com/un33k/python-slugify/commit/1993bc32d58d5ef1d4dcd3aaf740369c9671cdb2",
+   "fix_sha": "1993bc32d58d5ef1d4dcd3aaf740369c9671cdb2",
+   "parent_sha": "061663bad46b2b2f765a7f46c9a3fb8e3bddf288",
+   "issue_ref": null,
+   "upstream_path": "slugify/slugify.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "tokens": 5700,
+   "seconds": 7.06,
+   "tests": 4,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_empty_compiled_regex_uses_modern_default_filter",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_empty_compiled_regex_with_allow_unicode",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_empty_string_and_none_regex_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_non_empty_custom_regex_and_non_empty_source_control",
+     "baseline": "pass",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 2
+  },
+  {
+   "id": "simplejson_nonfinite_decimal_149",
+   "group": "C",
+   "repo": "simplejson/simplejson",
+   "title": "JSONEncoder does not apply allow_nan and ignore_nan handling to non-finite Decimals",
+   "commit_url": "https://github.com/simplejson/simplejson/commit/b0fe1ef4cb7db57f14dfb8416a468bfb77bbd3ec",
+   "fix_sha": "b0fe1ef4cb7db57f14dfb8416a468bfb77bbd3ec",
+   "parent_sha": "fa8feea8837e9859b207ae1883051b97510ca3e6",
+   "issue_ref": null,
+   "upstream_path": "simplejson/encoder.py",
+   "status": "verified",
+   "verified": true,
+   "outcome": "first_pass",
+   "attempts": 1,
+   "fw_calls": 1,
+   "reviews": 1,
+   "review_verdicts": [
+    "approve"
+   ],
+   "model": "glm-5p3",
+   "tokens": 17192,
+   "seconds": 33.03,
+   "tests": 4,
+   "patch_exported": true,
+   "upstream_exact": false,
+   "error": null,
+   "tests_detail": [
+    {
+     "name": "test_allow_nan_false_rejects_nonfinite_decimals",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_allow_nan_true_normalizes_snan_and_infinity",
+     "baseline": "fail",
+     "patched": "pass"
+    },
+    {
+     "name": "test_finite_decimals_and_floats_control",
+     "baseline": "pass",
+     "patched": "pass"
+    },
+    {
+     "name": "test_ignore_nan_true_emits_null",
+     "baseline": "fail",
+     "patched": "pass"
+    }
+   ],
+   "baseline_failing": 3
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+{
+  "title": "Shopping cart subtotal ignores item quantity",
+  "description": "In app.py, calculate_subtotal adds item['unit_price'] without multiplying by item['quantity']. When an item has quantity greater than 1, the subtotal is too low. Multiply unit_price by quantity when accumulating the subtotal."
+}

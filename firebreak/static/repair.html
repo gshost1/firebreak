@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Firebreak repairs a real shopping-cart bug and proves the fix by running the project's own tests in Docker.">
+  <title>Firebreak · Repair workspace</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ea580c' d='M12.7 1.8c.4 2.7 1.8 4.3 3.4 6 1.8 1.9 3.6 3.9 3.6 7.3a7.7 7.7 0 0 1-15.4 0c0-2.8 1.3-4.9 3-6.4.2 1.8 1 3.1 2.4 3.9-.4-4.4.8-8.2 3-10.8z'/%3E%3Cpath fill='%23fff' d='M12.3 12.4c1.7 1.5 3.2 3 3.2 5.2a3.4 3.4 0 0 1-6.8 0c0-1.6.8-2.8 1.9-3.7.1.8.5 1.5 1.1 1.8-.2-1.2 0-2.4.6-3.3z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/repair.css">
+  <script src="/repair.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <path fill="#ea580c" d="M12.7 1.8c.4 2.7 1.8 4.3 3.4 6 1.8 1.9 3.6 3.9 3.6 7.3a7.7 7.7 0 0 1-15.4 0c0-2.8 1.3-4.9 3-6.4.2 1.8 1 3.1 2.4 3.9-.4-4.4.8-8.2 3-10.8z"/>
+      <path fill="#fff" d="M12.3 12.4c1.7 1.5 3.2 3 3.2 5.2a3.4 3.4 0 0 1-6.8 0c0-1.6.8-2.8 1.9-3.7.1.8.5 1.5 1.1 1.8-.2-1.2 0-2.4.6-3.3z"/>
+    </symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 3.6a5 5 0 0 1 5.9 5.9l-2.6-2.6-2.7.6-.6 2.7 2.6 2.6a5 5 0 0 1-5.6-6.3z"/><path d="M11.6 10.3 4.4 17.5a1.8 1.8 0 0 0 2.6 2.6l7.2-7.2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke-width="2.6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16.5v-5M12 16.5V5.5M17 16.5v-8"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5.2v13.6a.6.6 0 0 0 .9.5l10.6-6.8a.6.6 0 0 0 0-1L8.4 4.7a.6.6 0 0 0-.9.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v4.8M12 16.2v.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.4 12.3 2.5 2.5 4.8-5.2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.2h-4.2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z"/><path d="M13.5 3.5v5h5"/></symbol>
+    <symbol id="i-unfold" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></symbol>
+    <symbol id="i-fold" viewBox="0 0 24 24"><path d="m8 5 4 4 4-4M8 19l4-4 4 4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3.5 5.5 13.5h6l-1 7 7.5-10h-6z"/></symbol>
+  </svg>
+
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="brand" href="/" aria-label="Firebreak home">
+        <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg>
+        <span class="wordmark">Firebreak</span>
+      </a>
+      <nav class="appnav" aria-label="Primary">
+        <a href="/" aria-current="page"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span>Repair</span></a>
+        <a href="/index.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-list"/></svg><span>Findings</span></a>
+        <a href="/benchmarks.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>Benchmarks</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="ws" tabindex="-1">
+    <div class="pagehead">
+      <div>
+        <h1>Repair workspace</h1>
+        <p class="pagehead-sub">Bundled shopping-cart project. A patch is accepted only when the project's tests pass in Docker.</p>
+      </div>
+    </div>
+
+    <section class="progress" id="progress" aria-labelledby="run-title" tabindex="-1" data-status="idle">
+      <div class="progress-state">
+        <div class="run-head">
+          <h2 id="run-title" class="run-title">Ready</h2>
+          <span class="status-pill" id="run-status" hidden></span>
+          <span class="elapsed mono" id="run-elapsed" hidden></span>
+        </div>
+        <p class="run-sub" id="run-sub">Steps update as the server reports them.</p>
+        <p class="stage-line" id="stage-line" hidden><span class="stage-pulse" aria-hidden="true"></span><span id="stage-text"></span></p>
+      </div>
+      <ol class="steps" id="steps" aria-label="Run progress">
+        <li class="step" data-step="baseline" data-state="idle"><span class="step-ico" aria-hidden="true">1</span><span class="step-body"><span class="step-label">Baseline tests</span><span class="step-state" data-state-text></span></span></li>
+        <li class="step" data-step="patch" data-state="idle"><span class="step-ico" aria-hidden="true">2</span><span class="step-body"><span class="step-label">Patch</span><span class="step-state" data-state-text></span></span></li>
+        <li class="step" data-step="retest" data-state="idle"><span class="step-ico" aria-hidden="true">3</span><span class="step-body"><span class="step-label">Rerun tests</span><span class="step-state" data-state-text></span></span></li>
+        <li class="step" data-step="verdict" data-state="idle"><span class="step-ico" aria-hidden="true">4</span><span class="step-body"><span class="step-label">Verdict</span><span class="step-state" data-state-text></span></span></li>
+      </ol>
+    </section>
+
+    <div class="ws-grid">
+      <section class="panel issue" aria-labelledby="issue-title">
+        <p class="issue-kicker"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg><span id="issue-loc">Open issue · app.py</span></p>
+        <h2 id="issue-title" class="issue-title"><code>calculate_subtotal</code> ignores quantity</h2>
+        <p class="issue-desc">Each line item adds its unit price once, so quantities are ignored and multi-unit carts are under-charged.</p>
+        <p class="cart-row"><span class="cart-k">Cart</span><span class="mono cart-v">notebook $2.50 × 3 · pen $4.00 × 2</span></p>
+
+
+        <dl class="amounts">
+          <div class="amount amount-expected">
+            <dt>Expected subtotal</dt>
+            <dd><span class="amount-value">$15.50</span><span class="amount-calc">2.50×3 + 4.00×2</span></dd>
+          </div>
+          <div class="amount amount-actual">
+            <dt>Currently returns</dt>
+            <dd><span class="amount-value">$6.50</span><span class="amount-calc">2.50 + 4.00</span></dd>
+          </div>
+        </dl>
+
+        <div class="issue-actions" id="actions">
+          <button type="button" class="btn btn-primary" id="run-local" disabled>
+            <svg class="i" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
+            <span>Run repair</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="run-regression" disabled>Try a broken patch</button>
+        </div>
+        <p class="action-note" id="action-note">Applies a preset fix to a temporary copy and runs the tests in Docker. Offline: no model calls, no cost.</p>
+        <p class="load-state" id="load-state" role="status">Checking the demo service…</p>
+
+        <div class="live">
+          <div class="live-row">
+            <div class="live-copy">
+              <p class="live-name"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>Live repair</p>
+              <p class="live-desc">Fireworks proposes the fix and Claude reviews it. Billed.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="live-open" aria-expanded="false" aria-controls="live-panel" disabled>Set up</button>
+          </div>
+          <p class="live-off" id="live-off" hidden>Live runs are not configured on this server.</p>
+
+          <div class="live-panel" id="live-panel" role="group" aria-labelledby="live-title" hidden>
+            <p class="live-title" id="live-title">This run is billed and sends data off this machine.</p>
+            <ul class="live-list">
+              <li>Up to <strong>6 Fireworks requests</strong> and <strong>3 Claude reviews</strong> on the accounts configured on this server. Each proposal can retry once if the response is cut short.</li>
+              <li>The services receive the demo source, finding and proposed changes. Repair requests can include reviewer feedback and failing test IDs. Test code stays local.</li>
+              <li>Export requires all five tests to pass and Claude to approve.</li>
+            </ul>
+            <div class="check-row">
+              <input type="checkbox" id="live-ack">
+              <label for="live-ack">I understand this live run is billed and sends the demo source and finding to Fireworks and Anthropic.</label>
+            </div>
+            <div class="live-actions">
+              <button type="button" class="btn btn-primary" id="run-live" disabled>Start billed live run</button>
+              <button type="button" class="btn btn-quiet" id="live-cancel">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <figure class="editor code-panel" aria-labelledby="code-caption">
+        <div class="editor-head">
+          <span class="editor-file"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-file"/></svg><figcaption id="code-caption" class="mono">app.py</figcaption></span>
+          <span class="editor-loc mono" id="file-flag" hidden></span>
+          <button type="button" class="editor-toggle" id="code-toggle" aria-expanded="false" aria-controls="code" hidden>
+            <svg class="i" aria-hidden="true" focusable="false"><use href="#i-unfold"/></svg><span id="code-toggle-text">Full file</span>
+          </button>
+        </div>
+        <div class="code-scroll" tabindex="0" role="region" aria-label="Source of app.py with the faulty line marked">
+          <ol class="code" id="code" aria-busy="true">
+            <li class="code-skel"><span></span></li>
+            <li class="code-skel"><span></span></li>
+            <li class="code-skel"><span></span></li>
+            <li class="code-skel"><span></span></li>
+            <li class="code-skel"><span></span></li>
+          </ol>
+        </div>
+        <p class="code-foot" id="code-foot">Loading source…</p>
+      </figure>
+    </div>
+
+    <section class="results-sec" id="run" aria-labelledby="results-title" tabindex="-1" data-status="idle">
+      <div class="sec-head">
+        <h2 id="results-title" class="sec-title">Results</h2>
+        <p class="sec-sub" id="results-sub"></p>
+      </div>
+      <p class="results-empty" id="results-empty">Test outcomes before and after the patch, the diff and a downloadable proof appear here after a run.</p>
+
+      <div class="verdict" id="verdict" tabindex="-1" hidden>
+        <svg class="i verdict-ico verdict-ok" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+        <svg class="i verdict-ico verdict-bad" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>
+        <div class="verdict-text">
+          <p class="verdict-title" id="verdict-title"></p>
+          <p class="verdict-body" id="verdict-body"></p>
+        </div>
+        <div class="verdict-actions">
+          <a class="btn btn-secondary btn-sm" id="dl-proof" download hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Proof (JSON)</a>
+          <a class="btn btn-dark btn-sm" id="dl-patch" download hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Patch</a>
+        </div>
+      </div>
+
+      <div class="error-box" id="error-box" role="alert" hidden>
+        <p class="error-title" id="error-title">Something went wrong</p>
+        <p class="error-body" id="error-body"></p>
+        <button type="button" class="btn btn-secondary btn-sm" id="retry" hidden>Retry</button>
+      </div>
+
+      <div class="results" id="results" hidden>
+        <section class="panel tests-card" aria-labelledby="tests-title">
+          <div class="card-head">
+            <h3 id="tests-title" class="card-title">Tests</h3>
+            <p class="card-sub mono" id="tests-summary"></p>
+          </div>
+          <div class="table-wrap">
+            <table class="tests">
+              <thead>
+                <tr><th scope="col">Test</th><th scope="col" class="col-res">Before</th><th scope="col" class="col-res">After</th></tr>
+              </thead>
+              <tbody id="tests-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel diff-card" aria-labelledby="diff-title">
+          <div class="card-head">
+            <h3 id="diff-title" class="card-title">Diff</h3>
+            <p class="card-sub mono" id="diff-summary"></p>
+          </div>
+          <div class="diff-scroll" tabindex="0" role="region" aria-label="Patch diff">
+            <ol class="diff" id="diff"></ol>
+          </div>
+          <p class="diff-empty" id="diff-empty" hidden>No patch yet.</p>
+        </section>
+
+        <section class="panel review-card" id="review-card" aria-labelledby="review-title" hidden>
+          <div class="card-head">
+            <h3 id="review-title" class="card-title">Live run details</h3>
+          </div>
+          <dl class="facts" id="facts"></dl>
+          <p class="review-text" id="review-text" hidden></p>
+        </section>
+      </div>
+
+      <div class="run-foot" id="run-foot" hidden>
+        <button type="button" class="btn btn-quiet btn-sm" id="refresh"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg>Refresh</button>
+        <button type="button" class="btn btn-quiet btn-sm" id="reset">Clear results</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="visually-hidden" id="announcer" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

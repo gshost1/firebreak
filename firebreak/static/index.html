@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Firebreak: a live board for drafting remediation reports from findings you supply.">
+  <title>Firebreak · Findings</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ea580c' d='M12.7 1.8c.4 2.7 1.8 4.3 3.4 6 1.8 1.9 3.6 3.9 3.6 7.3a7.7 7.7 0 0 1-15.4 0c0-2.8 1.3-4.9 3-6.4.2 1.8 1 3.1 2.4 3.9-.4-4.4.8-8.2 3-10.8z'/%3E%3Cpath fill='%23fff' d='M12.3 12.4c1.7 1.5 3.2 3 3.2 5.2a3.4 3.4 0 0 1-6.8 0c0-1.6.8-2.8 1.9-3.7.1.8.5 1.5 1.1 1.8-.2-1.2 0-2.4.6-3.3z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#board">Skip to board</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <path fill="#ea580c" d="M12.7 1.8c.4 2.7 1.8 4.3 3.4 6 1.8 1.9 3.6 3.9 3.6 7.3a7.7 7.7 0 0 1-15.4 0c0-2.8 1.3-4.9 3-6.4.2 1.8 1 3.1 2.4 3.9-.4-4.4.8-8.2 3-10.8z"/>
+      <path fill="#fff" d="M12.3 12.4c1.7 1.5 3.2 3 3.2 5.2a3.4 3.4 0 0 1-6.8 0c0-1.6.8-2.8 1.9-3.7.1.8.5 1.5 1.1 1.8-.2-1.2 0-2.4.6-3.3z"/>
+    </symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 3.6a5 5 0 0 1 5.9 5.9l-2.6-2.6-2.7.6-.6 2.7 2.6 2.6a5 5 0 0 1-5.6-6.3z"/><path d="M11.6 10.3 4.4 17.5a1.8 1.8 0 0 0 2.6 2.6l7.2-7.2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke-width="2.6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16.5v-5M12 16.5V5.5M17 16.5v-8"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5.2v13.6a.6.6 0 0 0 .9.5l10.6-6.8a.6.6 0 0 0 0-1L8.4 4.7a.6.6 0 0 0-.9.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v4.8M12 16.2v.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.4 12.3 2.5 2.5 4.8-5.2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.2h-4.2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z"/><path d="M13.5 3.5v5h5"/></symbol>
+    <symbol id="i-unfold" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></symbol>
+    <symbol id="i-fold" viewBox="0 0 24 24"><path d="m8 5 4 4 4-4M8 19l4-4 4 4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3.5 5.5 13.5h6l-1 7 7.5-10h-6z"/></symbol>
+  </svg>
+
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="brand" href="/" aria-label="Firebreak home">
+        <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg>
+        <span class="wordmark">Firebreak</span>
+      </a>
+      <nav class="appnav" aria-label="Primary">
+        <a href="/"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span>Repair</span></a>
+        <a href="/index.html" aria-current="page"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-list"/></svg><span>Findings</span></a>
+        <a href="/benchmarks.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>Benchmarks</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="pagehead">
+      <div>
+        <h1>Findings</h1>
+        <p class="pagehead-sub">Turn findings you already have into remediation reports you can review and download.</p>
+      </div>
+      <div class="engine" aria-label="Engine status">
+        <span class="engine-pill engine-local"><span class="dot" aria-hidden="true"></span>Local engine · default</span>
+        <span class="engine-pill" id="live-pill" data-state="unknown"><span class="dot" aria-hidden="true"></span><span id="live-pill-text">Fireworks live · checking</span></span>
+        <span class="sync" id="sync" data-state="connecting">Connecting…</span>
+      </div>
+    </div>
+
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title" class="visually-hidden">On the board</h2>
+      <dl class="stats">
+        <div class="stat"><dt>Total</dt><dd id="count-total">0</dd></div>
+        <div class="stat stat-queued"><dt>Queued</dt><dd id="count-queued">0</dd></div>
+        <div class="stat stat-running"><dt>Running</dt><dd id="count-running">0</dd></div>
+        <div class="stat stat-done"><dt>Done</dt><dd id="count-done">0</dd></div>
+        <div class="stat stat-failed"><dt>Failed</dt><dd id="count-failed">0</dd></div>
+      </dl>
+    </section>
+
+    <div class="layout">
+      <section class="panel board" id="board" aria-labelledby="board-title" tabindex="-1">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Queue</p>
+            <h2 id="board-title" class="panel-title">Findings</h2>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="#intake" id="jump-intake">New finding</a>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter findings" id="filters" hidden>
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">All <span class="filter-count" data-count="all">0</span></button>
+          <button type="button" class="filter" data-filter="active" aria-pressed="false">Active <span class="filter-count" data-count="active">0</span></button>
+          <button type="button" class="filter" data-filter="done" aria-pressed="false">Done <span class="filter-count" data-count="done">0</span></button>
+          <button type="button" class="filter" data-filter="failed" aria-pressed="false">Failed <span class="filter-count" data-count="failed">0</span></button>
+        </div>
+
+        <div class="loading" id="board-loading">
+          <span class="ember-line" aria-hidden="true"></span>
+          <p>Loading the board…</p>
+        </div>
+
+        <div class="empty" id="board-empty" hidden>
+          <svg class="empty-art" viewBox="0 0 320 120" aria-hidden="true" focusable="false">
+            <path d="M0 104h320" stroke="#cbd3de" stroke-width="2"/>
+            <g fill="#ea580c">
+              <path d="M22 104c0-14 6-22 10-30 2-6 0-14-2-22 10 6 18 18 18 32 0 8-2 14-4 20z"/>
+              <path d="M62 104c0-10 4-16 7-22 1-4 0-9-1-14 7 4 12 12 12 22 0 6-1 10-3 14z"/>
+              <path d="M94 104c0-8 3-12 5-17 1-3 0-7-1-10 5 3 9 9 9 16 0 4-1 8-2 11z"/>
+            </g>
+            <g fill="#fdba74">
+              <path d="M30 104c0-6 2-10 5-15 3 5 5 10 3 15z"/>
+              <path d="M66 104c0-4 2-7 4-10 2 3 3 6 2 10z"/>
+            </g>
+            <path d="M132 18v86M146 18v86" stroke="#334155" stroke-width="2" stroke-dasharray="5 6"/>
+            <g fill="none" stroke="#334155" stroke-width="2">
+              <rect x="178" y="30" width="118" height="18" rx="4"/>
+              <rect x="178" y="56" width="118" height="18" rx="4"/>
+              <rect x="178" y="82" width="118" height="18" rx="4"/>
+            </g>
+            <g fill="#c2410c">
+              <rect x="178" y="30" width="6" height="18" rx="2"/>
+              <rect x="178" y="56" width="6" height="18" rx="2"/>
+              <rect x="178" y="82" width="6" height="18" rx="2"/>
+            </g>
+            <g stroke="#8a94a6" stroke-width="2" stroke-linecap="round">
+              <path d="M194 39h60M194 65h80M194 91h48"/>
+            </g>
+          </svg>
+          <h3 class="empty-title">Nothing on the board yet</h3>
+          <p class="empty-copy">Add a finding you already have: a ticket, an audit note, a scanner line. Firebreak drafts a remediation report you can review and download as Markdown.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" id="load-examples">Load example batch (3 findings)</button>
+            <a class="btn btn-secondary" href="#intake" id="empty-write">Write your own</a>
+          </div>
+          <p class="empty-note">The example batch runs on the local engine. Nothing is sent to Fireworks.</p>
+          <p class="form-error" id="examples-error" role="alert" hidden></p>
+        </div>
+
+        <ol class="jobs" id="job-list" aria-label="Findings, newest first" hidden></ol>
+        <p class="filter-empty" id="filter-empty" hidden>No findings match this filter.</p>
+      </section>
+
+      <section class="panel detail" id="detail" aria-labelledby="detail-title" tabindex="-1" data-empty="true">
+        <div id="detail-body">
+          <p class="eyebrow">Detail</p>
+          <h2 id="detail-title" class="panel-title">No finding selected</h2>
+          <p class="muted" id="detail-hint">Pick a finding from the queue to follow its progress and read its report.</p>
+        </div>
+      </section>
+
+      <aside class="panel intake" id="intake" aria-labelledby="intake-title" tabindex="-1">
+        <p class="eyebrow">Intake</p>
+        <h2 id="intake-title" class="panel-title">Add a finding</h2>
+        <p class="muted intake-lede">Paste what you already know. Firebreak works only from the text below: it does not scan systems, run exploits, or open repositories.</p>
+
+        <form id="finding-form" novalidate>
+          <div class="field">
+            <label for="f-title">Title</label>
+            <input id="f-title" name="title" type="text" required maxlength="200" autocomplete="off" spellcheck="true" placeholder="e.g. Session cookie missing SameSite attribute" aria-describedby="f-title-err">
+            <p class="field-error" id="f-title-err" hidden></p>
+          </div>
+
+          <fieldset class="field severity">
+            <legend>Severity</legend>
+            <div class="seg">
+              <input type="radio" id="sev-low" name="severity" value="low"><label for="sev-low" data-sev="low">Low</label>
+              <input type="radio" id="sev-medium" name="severity" value="medium" checked><label for="sev-medium" data-sev="medium">Medium</label>
+              <input type="radio" id="sev-high" name="severity" value="high"><label for="sev-high" data-sev="high">High</label>
+              <input type="radio" id="sev-critical" name="severity" value="critical"><label for="sev-critical" data-sev="critical">Critical</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="f-description">Description</label>
+            <textarea id="f-description" name="description" required rows="7" maxlength="8000" spellcheck="true" placeholder="Where it is, what you observed, what is affected, any constraints on the fix." aria-describedby="f-description-help f-description-err"></textarea>
+            <p class="help" id="f-description-help">Describe the issue, not the secret. Leave out passwords, tokens, keys and personal data.</p>
+            <p class="field-error" id="f-description-err" hidden></p>
+          </div>
+
+          <p class="secret-hint" id="secret-hint" role="status" hidden></p>
+
+          <fieldset class="field engine-choice">
+            <legend>Engine</legend>
+            <div class="toggle-row">
+              <input type="checkbox" id="f-live" name="live" disabled aria-describedby="f-live-help">
+              <label for="f-live">Run live on Fireworks</label>
+            </div>
+            <p class="help" id="f-live-help">Off by default. Runs use the local engine unless you opt in.</p>
+            <div class="live-warning" id="live-warning" hidden>
+              <p class="live-warning-title">This run is billed and leaves this machine.</p>
+              <p>The title and description above are sent to Fireworks AI and charged to the account configured on this server. Only what you typed is sent: no files, no repository contents, no credentials.</p>
+              <div class="toggle-row">
+                <input type="checkbox" id="f-ack" name="ack" aria-describedby="f-ack-err">
+                <label for="f-ack">I understand this run is billed and sends the text above to Fireworks.</label>
+              </div>
+              <p class="field-error" id="f-ack-err" hidden></p>
+            </div>
+          </fieldset>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-dark" id="submit-btn">Queue local run</button>
+            <button type="reset" class="btn btn-quiet">Clear</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <div class="visually-hidden" id="announcer" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
